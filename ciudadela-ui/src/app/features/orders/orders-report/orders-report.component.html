@@ -1,0 +1,96 @@
+<div class="background-page">
+
+  <div class="container">
+    <button mat-raised-button color="primary" (click)="refresh()" [disabled]="loading" class="boton">Refrescar</button>
+    <span *ngIf="loading" style="margin-left:12px;">Cargando...</span>
+    <div class="error" *ngIf="error" style="color:#c62828; margin-top:8px;">{{error}}</div>
+
+    <mat-card style="margin-top:16px;">
+      <mat-card-title class="letra_contenido" >Fecha fin del proyecto</mat-card-title>
+      <mat-card-content>
+        <strong class="letra" >{{ (endDate$ | async) || 'N/A' }}</strong>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card style="margin-top:16px;" *ngIf="report" >
+      <mat-card-title class="titulos">Pendientes</mat-card-title>
+      <mat-card-content>
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z1" style="width:100%;">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef class="letra_contenido"> ID </th>
+            <td mat-cell *matCellDef="let row" class="letra"> {{row.id}} </td>
+          </ng-container>
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef class="letra_contenido" > Tipo </th>
+            <td mat-cell *matCellDef="let row" class="letra"> {{row.type}} </td>
+          </ng-container>
+          <ng-container matColumnDef="x">
+            <th mat-header-cell *matHeaderCellDef class="letra_contenido"> Coordenada X </th>
+            <td mat-cell *matCellDef="let row" class="letra"> {{row.x}} </td>
+          </ng-container>
+          <ng-container matColumnDef="y">
+            <th mat-header-cell *matHeaderCellDef class="letra_contenido" > Coordenada Y </th>
+            <td mat-cell *matCellDef="let row" class="letra"> {{row.y}} </td>
+          </ng-container>
+          <ng-container matColumnDef="startDate">
+            <th mat-header-cell *matHeaderCellDef class="letra_contenido"> Fecha Inicio </th>
+            <td mat-cell *matCellDef="let row" class="letra"> {{row.startDate}} </td>
+          </ng-container>
+          <ng-container matColumnDef="endDate">
+            <th mat-header-cell *matHeaderCellDef class="letra_contenido"> Fecha Fin </th>
+            <td mat-cell *matCellDef="let row" class="letra"> {{row.endDate}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5,10,20]" class="letra"></mat-paginator>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card style="margin-top:16px;" *ngIf="report">
+      <mat-card-title class="titulos">Resumen</mat-card-title>
+      <mat-card-content>
+        <div style="display:flex; gap:24px; flex-wrap: wrap; width:100%;">
+          <div style="flex:1; min-width:280px;">
+            <h4 class="letra_contenido">En progreso por tipo</h4>
+            <table mat-table [dataSource]="(report.inProgressByType | keyvalue)" class="mat-elevation-z1" style="width:100%;">
+              <ng-container matColumnDef="type">
+                <th mat-header-cell *matHeaderCellDef class="letra_contenido"> Tipo </th>
+                <td mat-cell *matCellDef="let row" class="letra"> {{row.key}} </td>
+              </ng-container>
+              <ng-container matColumnDef="count">
+                <th mat-header-cell *matHeaderCellDef class="letra_contenido"> Cantidad </th>
+                <td mat-cell *matCellDef="let row" class="letra"> {{row.value}} </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="['type','count']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['type','count'];"></tr>
+            </table>
+            <div *ngIf="(report.inProgressByType | keyvalue).length === 0" style="color:#666; padding:8px 0;">
+              Sin datos
+            </div>
+          </div>
+          <div style="flex:1; min-width:280px;">
+            <h4 class="letra_contenido">Finalizados por tipo</h4>
+            <table mat-table [dataSource]="(report.completedByType | keyvalue)" class="mat-elevation-z1" style="width:100%;">
+              <ng-container matColumnDef="type">
+                <th mat-header-cell *matHeaderCellDef class="letra_contenido"> Tipo </th>
+                <td mat-cell *matCellDef="let row" class="letra"> {{row.key}} </td>
+              </ng-container>
+              <ng-container matColumnDef="count">
+                <th mat-header-cell *matHeaderCellDef class="letra_contenido"> Cantidad </th>
+                <td mat-cell *matCellDef="let row" class="letra"> {{row.value}} </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="['type','count']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['type','count'];"></tr>
+            </table>
+            <div *ngIf="(report.completedByType | keyvalue).length === 0" style="color:#666; padding:8px 0;" class="letra_contenido">
+              Sin datos
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

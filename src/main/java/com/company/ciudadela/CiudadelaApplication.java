@@ -1,0 +1,15 @@
+package com.company.ciudadela;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
+import reactor.blockhound.BlockHound;
+
+@SpringBootApplication
+@EnableScheduling
+public class CiudadelaApplication {
+    public static void main(String[] args) {
+        BlockHound.install();
+        SpringApplication.run(CiudadelaApplication.class, args);
+    }
+}

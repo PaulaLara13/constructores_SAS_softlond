@@ -1,0 +1,41 @@
+.background-page {
+  min-height: 80vh; /* ocupa toda la altura de la ventana */
+  background-image: url("/assets/img/fondo2.jpg");
+  background-size: cover;          /* la imagen cubre todo */
+  background-position: center;     /* centrada */
+  background-repeat: no-repeat;    /* no se repite */
+  background-attachment: fixed;    /* permanece fija al hacer scroll */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+.container{
+   background: rgba(255, 255, 255, 0.90); /* fondo blanco con transparencia */
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 900px;
+  }
+.letra_contenido{
+      font: oblique bold 120% cursive;
+       color: #1C0E0A;
+       text-align: center;
+  }
+.titulos{
+      font: oblique bold 140% cursive;
+      color: #1C0E0A;
+  }
+
+.letra{
+    font: oblique bold 100% cursive;
+    color: #4F4D4D;
+    text-align: center;
+
+  }
+.boton{
+  font: oblique bold 100% cursive;
+  margin-right :800px;
+  }

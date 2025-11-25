@@ -1,0 +1,39 @@
+<div class="background-page">
+
+  <form class="order-form container" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="content">
+      <h1 class="titulo">Ingresar nueva orden</h1>
+    </div>
+    <mat-form-field appearance="outline" style="width: 100%;">
+      <mat-label class="letra-campos">Tipo de Construcción</mat-label>
+      <mat-select formControlName="type" required>
+        <mat-option *ngFor="let t of types" [value]="t">{{t}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div style="display:flex; gap:16px;">
+      <mat-form-field appearance="outline" style="flex:1;">
+        <mat-label class="letra-campos">Coordenada X</mat-label>
+        <input matInput type="number" formControlName="x" required />
+        <mat-error *ngIf="form.controls['x'].invalid">X es requerido (>= 0)</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="flex:1;">
+        <mat-label class="letra-campos">Coordenada Y</mat-label>
+        <input matInput type="number" formControlName="y" required />
+        <mat-error *ngIf="form.controls['y'].invalid">Y es requerido (>= 0)</mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" style="width: 100%;">
+      <mat-label class="letra-campos">Fecha solicitada (yyyy-MM-dd)</mat-label>
+      <input class="letra-campos" matInput type="text" placeholder="2026-01-02" formControlName="requestedDate" />
+      <mat-hint class="letra-campo2">Formato: 2026-01-02 (opcional)</mat-hint>
+      <mat-error *ngIf="form.controls['requestedDate'].invalid" class="letra-campos" class="letra-campos">Formato inválido</mat-error>
+    </mat-form-field>
+
+    <button class="letra-campos" mat-raised-button color="primary" type="submit" [disabled]="submitting || form.invalid">
+      Crear orden
+    </button>
+  </form>
+</div>
